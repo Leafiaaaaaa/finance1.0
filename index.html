@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>金融消費評議資格智慧判定系統 | Ombudsman AI</title>
+  <title>評議梳 OmbudsComb | 金融消費評議資格智慧判定系統</title>
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Word 模板填充套件 -->
   <script src="https://unpkg.com/pizzip@3.1.4/dist/pizzip.js"></script>
@@ -43,8 +43,8 @@
       border: 1px solid rgba(16, 185, 129, 0.4);
       display: flex; align-items: center; justify-content: center; color: #34d399;
     }
-    .brand-title { font-size: 1.05rem; font-weight: 700; color: #fff; display: block; line-height: 1.2; }
-    .brand-sub { font-size: 0.7rem; color: #94a3b8; letter-spacing: 0.05em; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: #fff; display: block; line-height: 1.2; letter-spacing: 0.04em; }
+    .brand-sub { font-size: 0.72rem; color: #94a3b8; letter-spacing: 0.06em; font-weight: 600; }
     .nav-links { display: flex; gap: 6px; }
     .nav-item {
       background: transparent; border: none; color: #cbd5e1;
@@ -183,8 +183,8 @@
       <div class="brand" onclick="navigateTo('home')">
         <div class="brand-icon"><i data-lucide="scale"></i></div>
         <div>
-          <span class="brand-title">金融消費評議判定</span>
-          <span class="brand-sub">OMBUDSMAN ASSISTANT</span>
+          <span class="brand-title">評議梳</span>
+          <span class="brand-sub">OMBUDSCOMB</span>
         </div>
       </div>
       <nav class="nav-links">
@@ -204,12 +204,12 @@
       <div class="hero-banner">
         <div class="hero-badge">
           <i data-lucide="shield-check" style="width:14px; height:14px;"></i>
-          依據金融消費者保護法第 13 條規定設計
+          評議梳 OmbudsComb｜依據金融消費者保護法第 13 條規定設計
         </div>
         <div class="hero-title">金融爭議能申請評議嗎？</div>
         <div class="hero-highlight">3 分鐘智慧判定法規門檻</div>
         <div class="hero-desc">
-          在向主管機關「金融消費評議中心」正式申請前，先透過系統檢測您的爭議是否已符合「先行申訴程序」、「30 天等待期」與「60 天法定期限」。
+          透過「評議梳 OmbudsComb」梳理您的金融爭議脈絡，在向財團法人金融消費評議中心正式送件前，快速檢核是否已符合「先行申訴程序」、「30 天等待期」與「60 天法定期限」，並一鍵生成正式申請書。
         </div>
         <div class="hero-btns">
           <button type="button" class="btn-hero-primary" onclick="startFreshAssessment()">
@@ -382,7 +382,7 @@
           <div class="terms-box">
             <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #475569; cursor: pointer;">
               <input type="checkbox" id="agreeTerms" checked style="margin-top: 3px;">
-              <span>我了解此工具為評估法規適格性之輔助工具，不代表評議委員會最終決議。</span>
+              <span>我了解「評議梳 OmbudsComb」為評估法規適格性之輔助工具，不代表評議委員會最終決議。</span>
             </label>
           </div>
         </div>
@@ -405,7 +405,7 @@
     <section id="page-result" class="page-section">
       <div id="resBanner" class="res-banner">
         <div>
-          <div class="res-badge" id="resBadge"><i data-lucide="badge-check" style="width:14px; height:14px;"></i> 評議適格性判定完成</div>
+          <div class="res-badge" id="resBadge"><i data-lucide="badge-check" style="width:14px; height:14px;"></i> 評議梳 OmbudsComb｜適格性判定完成</div>
           <h2 id="resTitle" style="font-size: 1.8rem; font-weight: 800; margin-bottom: 6px;">符合申請資格（可立即送件）</h2>
           <p id="resDesc" style="color: rgba(255,255,255,0.92); font-size: 0.95rem; max-width: 600px;">
             您已完備向金融機構先行申訴之法定前置程序，且時效座落在法定期限之內，可具狀向評議中心提出評議申請。
@@ -494,7 +494,7 @@
 
   <footer class="footer">
     <div class="container">
-      依中華民國《金融消費者保護法》及其施行細則所設計之資格檢核工具
+      評議梳 OmbudsComb｜依中華民國《金融消費者保護法》及其施行細則設計
     </div>
   </footer>
 
@@ -917,7 +917,7 @@
         const url = URL.createObjectURL(outBlob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `財團法人金融消費評議中心評議申請書_${data.institutionName || '草稿'}.docx`;
+        link.download = `評議梳_OmbudsComb_金融消費評議申請書_${data.institutionName || '草稿'}.docx`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -936,7 +936,7 @@
       const amt = document.getElementById('sumAmt').innerText;
       const title = document.getElementById('resTitle').innerText;
       const desc = document.getElementById('resDesc').innerText;
-      const text = `【金融消費評議判定摘要】\n對象：${inst}\n類別：${cat}\n請求金額：${amt}\n判定結果：${title}\n說明：${desc}`;
+      const text = `【評議梳 OmbudsComb｜金融消費評議判定摘要】\n對象：${inst}\n類別：${cat}\n請求金額：${amt}\n判定結果：${title}\n說明：${desc}`;
       navigator.clipboard.writeText(text).then(() => {
         showToast('已複製分析結論至剪貼簿！');
       });
