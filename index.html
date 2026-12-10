@@ -792,10 +792,10 @@
     <section id="page-faq" class="page-section faq-container">
       <div style="margin-bottom: 16px;">
         <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">常見問題與避雷指南</h2>
-        <p style="font-size: 0.88rem; color: #64748b;">彙整金融消費評議五大常見程序不受理地雷與實務準備疑問，協助您在送件前避開退件風險。</p>
+        <p style="font-size: 0.88rem; color: #64748b;">彙整金融消費評議五大常見程序不受理地雷、法定不受理款次總覽、拘束力額度與送件準備須知。</p>
       </div>
 
-      <!-- Part A：常見不受理規則 Q&A -->
+      <!-- Part A：五大常見程序不受理避雷 Q&A -->
       <div class="faq-group-label">
         <i data-lucide="alert-triangle" style="width:18px; height:18px; color:#ea580c;"></i>
         常見不受理規則與避雷建議
@@ -907,10 +907,10 @@
           </div>
         </div>
 
-        <!-- Part B：補充 Q&A -->
+        <!-- Part B：完整不受理條款、費用效力與送件準備 Q&A -->
         <div class="faq-group-label">
           <i data-lucide="help-circle" style="width:18px; height:18px; color:#059669;"></i>
-          程序費用、執行效力與案例參閱須知
+          費用代理、執行效力與送件準備須知
         </div>
 
         <!-- 補充 Q1 -->
@@ -935,7 +935,51 @@
           </div>
         </div>
 
-        <!-- 補充 Q3 -->
+        <!-- 保留原 Q4：一定額度強制拘束力 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span><span class="faq-badge-sub">拘束力門檻</span>評議成立後，金融機構在什麼金額內必須無條件接受？</span>
+            <i data-lucide="chevron-down" style="width:18px; height:18px; flex-shrink:0;"></i>
+          </button>
+          <div class="faq-answer">
+            <strong>在「一定額度」以內，金融機構必須無條件接受。</strong><br>
+            依《金融消費者保護法》第 29 條規定，只要評議決定給付的金額在法定一定額度內（目前銀行業及保險業之財產／人身保險給付均為<strong>新台幣 120 萬元以下</strong>；投資型保單等其他類型為 12 萬元以下），只要金融消費者表明願意接受該評議決定，金融服務業即視為同意，不得拒絕履行。
+          </div>
+        </div>
+
+        <!-- 保留原 Q5：金保法第24條第2項第1~9款完整總覽 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span><span class="faq-badge-sub">法條總覽</span>除了上述五項，還有哪些案件評議中心依法「不會受理」？</span>
+            <i data-lucide="chevron-down" style="width:18px; height:18px; flex-shrink:0;"></i>
+          </button>
+          <div class="faq-answer">
+            依《金融消費者保護法》第 24 條第 2 項規定，所有法定不受理情形包含：<br>
+            • 第 1 款：申請不合程式（例如請求標的不明確、欠缺身分證影本或未簽名蓋章且逾期未補正）。<br>
+            • 第 2 款：非屬金融消費爭議（如內部行政管理、法院強制執行程序爭議）。<br>
+            • 第 3～5 款：未先向金融服務業申訴、申訴未逾 30 日，或逾收受回覆後 60 日法定期限。<br>
+            • 第 6 款：當事人不適格（例如非契約權利主體，或要保人身故後全體繼承人未共同申請）。<br>
+            • 第 7～8 款：曾申請評議而不成立，或已獲法院確定判決、和解、調解。<br>
+            • 第 9 款：其他主管機關規定排除情形（例如純粹針對金融商品「費率定價」或「純粹投資損益」之爭執）。
+          </div>
+        </div>
+
+        <!-- 保留原 Q6：下載申請書後的附件與寄送地址 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span><span class="faq-badge-sub">送件準備</span>下載《評議申請書》之後，還需要準備哪些附件寄出？</span>
+            <i data-lucide="chevron-down" style="width:18px; height:18px; flex-shrink:0;"></i>
+          </button>
+          <div class="faq-answer">
+            請將系統生成的 Word 申請書補填基本資料並於尾頁親筆簽名或蓋章後，連同以下影本以掛號郵寄至「財團法人金融消費評議中心」（100 台北市中正區忠孝西路一段 4 號 17 樓）：<br>
+            1. 申請人身分證正反面影本。<br>
+            2. 曾向金融機構申訴之證明文件（如申訴函、客服錄音／電子郵件紀錄）。<br>
+            3. 金融機構書面回覆函影本（若有收到回覆）。<br>
+            4. 其他證據資料影本（如保單條款、診斷證明書、信用卡帳單、對帳單等）。
+          </div>
+        </div>
+
+        <!-- 補充 Q3：看歷史評議書注意事項 -->
         <div class="faq-item">
           <button type="button" class="faq-question" onclick="toggleFaq(this)">
             <span><span class="faq-badge-sub">參閱提醒</span>看歷史評議書時要注意什麼？</span>
@@ -1108,7 +1152,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // 從 FAQ 卡片按鈕直接跳轉到相似案件查詢並套用對應條款篩選
     function jumpToCaseFilter(filterVal, chipId) {
       const searchInput = document.getElementById('caseSearchInput');
       if (searchInput) searchInput.value = '';
