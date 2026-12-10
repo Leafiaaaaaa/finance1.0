@@ -12,6 +12,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.37.11/docxtemplater.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background-color: #f8fafc;
@@ -20,8 +24,10 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-text-size-adjust: 100%;
     }
     .container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .main-wrap { padding-top: 28px; padding-bottom: 64px; }
 
     /* 頂部導航 */
     .header {
@@ -34,7 +40,7 @@
     }
     .header-inner {
       min-height: 64px;
-      padding: 8px 0;
+      padding: 10px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -43,7 +49,7 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.4);
       display: flex; align-items: center; justify-content: center; color: #34d399;
@@ -54,16 +60,21 @@
     .nav-item {
       background: transparent; border: none; color: #cbd5e1;
       padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+      text-align: center;
     }
     .nav-item:hover, .nav-item.active { background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 600; }
 
     /* 單頁與卡片佈局 */
-    .page-section { display: none; }
+    .page-section { display: none; width: 100%; }
     .page-section.active { display: block; }
+    .form-container { max-width: 760px; margin: 0 auto; }
+    .faq-container { max-width: 820px; margin: 0 auto; }
+
     .card {
       background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
       padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
+    .wizard-card { padding: 16px 24px; }
 
     /* 首頁 Hero 橫幅 */
     .hero-banner {
@@ -74,36 +85,37 @@
     .hero-badge {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; color: #fde047; margin-bottom: 20px;
+      padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; color: #fde047; margin-bottom: 18px;
+      line-height: 1.4;
     }
-    .hero-title { font-size: 2rem; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .hero-title { font-size: 2rem; font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
     .hero-highlight {
-      font-size: 2.8rem; font-weight: 900; color: #fb923c; letter-spacing: -0.02em;
-      margin-bottom: 16px; text-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+      font-size: 2.7rem; font-weight: 900; color: #fb923c; letter-spacing: -0.02em;
+      margin-bottom: 16px; text-shadow: 0 4px 12px rgba(251, 146, 60, 0.3); line-height: 1.2;
     }
-    .hero-desc { color: #cbd5e1; max-width: 660px; font-size: 1rem; line-height: 1.6; margin-bottom: 28px; }
+    .hero-desc { color: #cbd5e1; max-width: 660px; font-size: 1rem; line-height: 1.65; margin-bottom: 28px; }
     .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn-hero-primary {
       background: linear-gradient(90deg, #f97316, #ea580c); color: #fff; border: none;
-      padding: 12px 24px; border-radius: 12px; font-size: 1rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-hero-secondary {
       background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 12px 22px; border-radius: 12px; font-size: 0.95rem; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
 
     /* 格線區塊 */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     
     .rule-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; }
     .rule-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
     .rule-tag { font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
     .rule-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
-    .rule-desc { font-size: 0.88rem; color: #64748b; line-height: 1.5; }
+    .rule-desc { font-size: 0.88rem; color: #64748b; line-height: 1.55; }
 
     /* 系統介紹：四步驟流程卡片 */
     .flow-step {
@@ -119,13 +131,13 @@
       display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
     }
     .search-input {
-      flex: 1; min-width: 240px; padding: 12px 16px; border: 1px solid #cbd5e1;
-      border-radius: 12px; font-size: 0.95rem; background: #fff;
+      flex: 1; min-width: 0; width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1;
+      border-radius: 12px; font-size: 16px; background: #fff;
     }
     .search-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
     .tag-filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .filter-chip {
-      padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
       border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; transition: 0.15s;
     }
     .filter-chip.active, .filter-chip:hover {
@@ -133,7 +145,7 @@
     }
     .case-card {
       background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px;
-      margin-bottom: 14px; transition: 0.15s;
+      margin-bottom: 14px; transition: 0.15s; word-break: break-word; overflow-wrap: anywhere;
     }
     .case-card:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); }
     .case-header {
@@ -144,7 +156,7 @@
     .case-type-tag { font-size: 0.8rem; font-weight: 600; color: #475569; background: #f1f5f9; padding: 3px 10px; border-radius: 6px; }
     .case-outcome-ok { font-size: 0.8rem; font-weight: 700; color: #059669; background: #ecfdf5; padding: 3px 10px; border-radius: 6px; }
     .case-outcome-no { font-size: 0.8rem; font-weight: 700; color: #dc2626; background: #fef2f2; padding: 3px 10px; border-radius: 6px; }
-    .case-title { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .case-title { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; line-height: 1.5; }
     .case-keypoint {
       background: #f8fafc; border-left: 3px solid #2563eb; padding: 10px 14px;
       font-size: 0.85rem; color: #334155; border-radius: 0 8px 8px 0; line-height: 1.6;
@@ -163,20 +175,21 @@
       width: 100%; text-align: left; background: #fff; border: none; padding: 18px 20px;
       font-size: 0.98rem; font-weight: 700; color: #0f172a; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      line-height: 1.45;
     }
     .faq-question:hover { background: #f8fafc; }
     .faq-badge {
-      font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
-      background: #eff6ff; color: #2563eb; margin-right: 8px; flex-shrink: 0;
+      display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: #eff6ff; color: #2563eb; margin-right: 8px; vertical-align: middle;
     }
     .faq-answer {
-      display: none; padding: 0 20px 18px 20px; font-size: 0.9rem; color: #475569;
-      line-height: 1.65; border-top: 1px solid #f1f5f9; padding-top: 14px;
+      display: none; padding: 14px 20px 18px 20px; font-size: 0.9rem; color: #475569;
+      line-height: 1.65; border-top: 1px solid #f1f5f9;
     }
     .faq-item.open .faq-answer { display: block; }
 
     /* 表單步驟與進度 */
-    .wizard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .wizard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .step-tag { font-size: 0.75rem; font-weight: 800; color: #2563eb; letter-spacing: 0.05em; }
     .step-title { font-size: 1.2rem; font-weight: 700; }
     .progress-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -186,34 +199,43 @@
 
     /* 表單元件 */
     .form-group { margin-bottom: 18px; }
-    .form-label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .form-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
     .req { color: #ef4444; margin-left: 2px; }
     .form-control {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.92rem; background: #fff;
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 16px; background: #fff;
     }
     .form-control:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .reply-date-input { max-width: 320px; }
     .form-tip { font-size: 0.78rem; color: #64748b; margin-top: 5px; }
     .notice-box {
       background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
-      padding: 12px 14px; color: #1e40af; font-size: 0.84rem; margin-bottom: 18px;
+      padding: 12px 14px; color: #1e40af; font-size: 0.85rem; margin-bottom: 18px; line-height: 1.55;
     }
     .terms-box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
       padding: 14px; margin-top: 12px;
     }
+    .radio-group-row {
+      display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem;
+    }
+    .radio-label {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 0;
+    }
 
-    .industry-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .industry-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .ind-card {
-      border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;
-      display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font-size: 0.9rem;
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; cursor: pointer; font-size: 0.92rem; text-align: center;
     }
     .ind-card.active { border-color: #2563eb; background: #eff6ff; color: #1e40af; font-weight: 600; }
 
     /* 按鈕樣式 */
     .btn {
-      padding: 10px 22px; border-radius: 10px; font-size: 0.92rem; font-weight: 600;
-      border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+      padding: 11px 22px; border-radius: 10px; font-size: 0.95rem; font-weight: 600;
+      border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; transition: 0.15s;
     }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
@@ -225,6 +247,12 @@
     .btn-accent { background: #ea580c; color: #fff; }
     .btn-accent:hover { background: #c2410c; }
 
+    .form-nav-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #f1f5f9; padding-top: 20px; margin-top: 20px; gap: 12px;
+    }
+    .form-nav-next { margin-left: auto; }
+
     /* 結果評估卡片 */
     .res-banner {
       background: linear-gradient(135deg, #047857 0%, #059669 100%);
@@ -235,6 +263,8 @@
       display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.2);
       padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; margin-bottom: 10px;
     }
+    .res-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    .res-desc { color: rgba(255,255,255,0.92); font-size: 0.95rem; max-width: 600px; line-height: 1.6; }
     .res-timebox {
       background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 16px 24px; border-radius: 14px; text-align: center; min-width: 190px;
@@ -249,11 +279,66 @@
     #toast {
       position: fixed; top: 20px; right: 20px; background: #0f172a; color: #fff;
       padding: 12px 18px; border-radius: 10px; display: none; font-size: 0.9rem; z-index: 100;
-      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); max-width: calc(100vw - 40px);
     }
     .footer {
       margin-top: auto; border-top: 1px solid #e2e8f0; padding: 24px 0;
       font-size: 0.8rem; color: #64748b; text-align: center; background: #fff;
+    }
+
+    /* ================= 平板與手機響應式調整 ================= */
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .main-wrap { padding-top: 20px; padding-bottom: 48px; }
+      .header-inner { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 0; }
+      .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .nav-item {
+        padding: 9px 8px;
+        font-size: 0.88rem;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .hero-banner { padding: 28px 20px; border-radius: 18px; margin-bottom: 24px; }
+      .hero-title { font-size: 1.45rem; }
+      .hero-highlight { font-size: 1.95rem; margin-bottom: 12px; }
+      .hero-desc { font-size: 0.92rem; margin-bottom: 22px; }
+      .hero-btns { flex-direction: column; width: 100%; }
+      .btn-hero-primary, .btn-hero-secondary { width: 100%; }
+
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .industry-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .card { padding: 18px 16px; border-radius: 14px; margin-bottom: 18px; }
+      .wizard-card { padding: 14px 16px; }
+      .step-title { font-size: 1.08rem; }
+      .reply-date-input { max-width: 100%; }
+
+      .form-nav-footer { flex-direction: column-reverse; align-items: stretch; }
+      .form-nav-footer .btn { width: 100%; }
+      .form-nav-next { margin-left: 0; width: 100%; }
+
+      .res-banner { padding: 22px 18px; border-radius: 16px; }
+      .res-title { font-size: 1.38rem; }
+      .res-desc { font-size: 0.9rem; }
+      .res-timebox { width: 100%; min-width: 0; padding: 14px 16px; }
+      .res-days { font-size: 1.85rem; }
+
+      .search-bar-wrap { flex-direction: column; }
+      .search-bar-wrap .btn { width: 100%; }
+      .case-card { padding: 16px 14px; }
+      .faq-question { padding: 15px 16px; font-size: 0.93rem; }
+      .faq-answer { padding: 12px 16px 16px 16px; font-size: 0.88rem; }
+
+      #toast { top: auto; bottom: 16px; left: 16px; right: 16px; text-align: center; }
     }
   </style>
 </head>
@@ -281,14 +366,14 @@
   <div id="toast"></div>
 
   <!-- 主內容區 -->
-  <main class="container" style="padding-top: 32px; padding-bottom: 64px;">
+  <main class="container main-wrap">
 
     <!-- ================= 1. 首頁 / 系統介紹 ================= -->
     <section id="page-home" class="page-section active">
       <div class="hero-banner">
         <div class="hero-badge">
-          <i data-lucide="shield-check" style="width:14px; height:14px;"></i>
-          評議梳 OmbudsComb｜依據金融消費者保護法第 13 條規定設計
+          <i data-lucide="shield-check" style="width:14px; height:14px; flex-shrink:0;"></i>
+          <span>評議梳 OmbudsComb｜依據金融消費者保護法第 13 條設計</span>
         </div>
         <div class="hero-title">金融爭議能申請評議嗎？</div>
         <div class="hero-highlight">3 分鐘智慧判定法規門檻</div>
@@ -305,8 +390,8 @@
         </div>
       </div>
 
-      <div style="margin-bottom: 36px;">
-        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">評議申請三大核心法規門檻</h3>
+      <div style="margin-bottom: 32px;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 16px;">評議申請三大核心法規門檻</h3>
         <div class="grid-3">
           <div class="rule-card">
             <div class="rule-icon" style="background: #eff6ff; color: #2563eb;"><i data-lucide="mail-warning"></i></div>
@@ -330,7 +415,7 @@
       </div>
 
       <div>
-        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">金融消費評議運作流程一覽</h3>
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 16px;">金融消費評議運作流程一覽</h3>
         <div class="grid-4">
           <div class="flow-step">
             <span class="flow-num">STEP 1</span>
@@ -357,14 +442,14 @@
     </section>
 
     <!-- ================= 2. 智慧檢測表單頁 ================= -->
-    <section id="page-form" class="page-section" style="max-width: 760px; margin: 0 auto;">
-      <div class="card" style="padding: 16px 24px;">
+    <section id="page-form" class="page-section form-container">
+      <div class="card wizard-card">
         <div class="wizard-header">
           <div>
             <div class="step-tag" id="stepIndicator">STEP 1 OF 3</div>
             <div class="step-title" id="stepTitle">爭議對象與機構類型</div>
           </div>
-          <button type="button" class="btn btn-secondary" onclick="fillDemoData()" style="font-size: 0.8rem; padding: 6px 12px;">
+          <button type="button" class="btn btn-secondary" onclick="fillDemoData()" style="font-size: 0.82rem; padding: 7px 12px;">
             <i data-lucide="file-text" style="width: 14px; height: 14px;"></i> 快速體驗 (帶入合規範例)
           </button>
         </div>
@@ -427,9 +512,9 @@
 
           <div class="form-group">
             <label class="form-label">1. 是否已向該機構提出正式申訴？<span class="req">*</span></label>
-            <div style="display: flex; gap: 20px;">
-              <label style="cursor: pointer;"><input type="radio" name="hasComplained" value="yes" checked onchange="toggleComplainSection(true)"> 是，已提出申訴</label>
-              <label style="cursor: pointer;"><input type="radio" name="hasComplained" value="no" onchange="toggleComplainSection(false)"> 否，尚未申訴</label>
+            <div class="radio-group-row">
+              <label class="radio-label"><input type="radio" name="hasComplained" value="yes" checked onchange="toggleComplainSection(true)"> 是，已提出申訴</label>
+              <label class="radio-label"><input type="radio" name="hasComplained" value="no" onchange="toggleComplainSection(false)"> 否，尚未申訴</label>
             </div>
           </div>
 
@@ -451,16 +536,16 @@
 
             <div class="form-group" id="replyDateGroup">
               <label for="replyDate" class="form-label">4. 收到機構正式回覆之日期<span class="req">*</span></label>
-              <input type="date" id="replyDate" name="replyDate" class="form-control" style="max-width: 320px;">
+              <input type="date" id="replyDate" name="replyDate" class="form-control reply-date-input">
               <div class="form-tip">自收受回覆翌日起算，60 日內須提出評議申請。</div>
             </div>
           </div>
 
           <div class="form-group">
             <label class="form-label">5. 本案件是否已向法院提起訴訟並判決確定？<span class="req">*</span></label>
-            <div style="display: flex; gap: 20px;">
-              <label style="cursor: pointer;"><input type="radio" name="courtStatus" value="no" checked> 否（未進入司法判決）</label>
-              <label style="cursor: pointer;"><input type="radio" name="courtStatus" value="yes"> 是（法院判決確定或調解成立）</label>
+            <div class="radio-group-row">
+              <label class="radio-label"><input type="radio" name="courtStatus" value="no" checked> 否（未進入司法判決）</label>
+              <label class="radio-label"><input type="radio" name="courtStatus" value="yes"> 是（法院判決確定或調解成立）</label>
             </div>
           </div>
         </div>
@@ -486,27 +571,27 @@
 
           <div class="form-group">
             <label class="form-label">4. 是否同意評議中心試行調處？（申請書第陸欄）</label>
-            <div style="display: flex; gap: 20px; font-size: 0.9rem;">
-              <label style="cursor: pointer;"><input type="radio" name="agreeMediation" value="同意" checked> 同意試行調處</label>
-              <label style="cursor: pointer;"><input type="radio" name="agreeMediation" value="不同意"> 不同意</label>
+            <div class="radio-group-row">
+              <label class="radio-label"><input type="radio" name="agreeMediation" value="同意" checked> 同意試行調處</label>
+              <label class="radio-label"><input type="radio" name="agreeMediation" value="不同意"> 不同意</label>
             </div>
           </div>
 
           <div class="terms-box">
             <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #475569; cursor: pointer;">
-              <input type="checkbox" id="agreeTerms" checked style="margin-top: 3px;">
+              <input type="checkbox" id="agreeTerms" checked style="margin-top: 3px; flex-shrink: 0;">
               <span>我了解「評議梳 OmbudsComb」為評估法規適格性之輔助工具，不代表評議委員會最終決議。</span>
             </label>
           </div>
         </div>
 
         <!-- 導航按鈕 -->
-        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 20px; margin-top: 20px;">
+        <div class="form-nav-footer">
           <button type="button" id="prevStepBtn" class="btn btn-secondary" onclick="handlePrevClick()" style="display: none;">
             <i data-lucide="arrow-left"></i> 上一步
           </button>
-          <div style="margin-left: auto;">
-            <button type="button" id="nextStepBtn" class="btn btn-primary" onclick="handleNextClick()">
+          <div class="form-nav-next">
+            <button type="button" id="nextStepBtn" class="btn btn-primary" onclick="handleNextClick()" style="width: 100%;">
               <span>下一步</span> <i data-lucide="arrow-right"></i>
             </button>
           </div>
@@ -517,10 +602,10 @@
     <!-- ================= 3. 結果頁 ================= -->
     <section id="page-result" class="page-section">
       <div id="resBanner" class="res-banner">
-        <div>
+        <div style="flex: 1; min-width: 0;">
           <div class="res-badge" id="resBadge"><i data-lucide="badge-check" style="width:14px; height:14px;"></i> 評議梳 OmbudsComb｜適格性判定完成</div>
-          <h2 id="resTitle" style="font-size: 1.8rem; font-weight: 800; margin-bottom: 6px;">符合申請資格（可立即送件）</h2>
-          <p id="resDesc" style="color: rgba(255,255,255,0.92); font-size: 0.95rem; max-width: 600px;">
+          <h2 id="resTitle" class="res-title">符合申請資格（可立即送件）</h2>
+          <p id="resDesc" class="res-desc">
             您已完備向金融機構先行申訴之法定前置程序，且時效座落在法定期限之內，可具狀向評議中心提出評議申請。
           </p>
         </div>
@@ -606,13 +691,13 @@
     <!-- ================= 4. 關鍵字查相似案件頁 ================= -->
     <section id="page-cases" class="page-section">
       <div class="card">
-        <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">相似評議案件檢索</h2>
-        <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 18px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">相似評議案件檢索</h2>
+        <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 18px;">
           直接讀取歷年公開評議決定書與不受理決定書資料集，可輸入案號或爭議關鍵字（如：遲延給付、業務招攬、必要性醫療、門診、手術、第3款）即時篩選。
         </p>
 
         <div class="search-bar-wrap">
-          <input type="text" id="caseSearchInput" class="search-input" placeholder="請輸入案號或關鍵字（例如：業務招攬、門診、未先向金融服務業申訴）..." oninput="handleCaseSearch()">
+          <input type="text" id="caseSearchInput" class="search-input" placeholder="輸入案號或關鍵字（如：業務招攬、門診）..." oninput="handleCaseSearch()">
           <button type="button" class="btn btn-primary" onclick="handleCaseSearch()">
             <i data-lucide="search" style="width:16px; height:16px;"></i> 搜尋案件
           </button>
@@ -631,11 +716,11 @@
         <div id="caseListContainer"></div>
 
         <div class="pagination-bar" id="casePaginationBar" style="display: none;">
-          <button type="button" class="btn btn-secondary" id="prevCasePageBtn" onclick="changeCasePage(-1)" style="padding: 8px 16px;">
+          <button type="button" class="btn btn-secondary" id="prevCasePageBtn" onclick="changeCasePage(-1)" style="padding: 8px 14px;">
             <i data-lucide="chevron-left" style="width:16px; height:16px;"></i> 上一頁
           </button>
-          <span id="casePageInfo" style="font-size: 0.88rem; font-weight: 600; color: #475569;">第 1 頁</span>
-          <button type="button" class="btn btn-secondary" id="nextCasePageBtn" onclick="changeCasePage(1)" style="padding: 8px 16px;">
+          <span id="casePageInfo" style="font-size: 0.86rem; font-weight: 600; color: #475569;">第 1 頁</span>
+          <button type="button" class="btn btn-secondary" id="nextCasePageBtn" onclick="changeCasePage(1)" style="padding: 8px 14px;">
             下一頁 <i data-lucide="chevron-right" style="width:16px; height:16px;"></i>
           </button>
         </div>
@@ -643,10 +728,10 @@
     </section>
 
     <!-- ================= 5. 常見問題 FAQ 頁 ================= -->
-    <section id="page-faq" class="page-section" style="max-width: 820px; margin: 0 auto;">
+    <section id="page-faq" class="page-section faq-container">
       <div style="margin-bottom: 20px;">
-        <h2 style="font-size: 1.45rem; font-weight: 800; margin-bottom: 6px;">常見問題與不受理避雷重點</h2>
-        <p style="font-size: 0.9rem; color: #64748b;">彙整民眾申請金融消費評議前最常遇到的程序疑問與退件地雷。</p>
+        <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">常見問題與不受理避雷重點</h2>
+        <p style="font-size: 0.88rem; color: #64748b;">彙整民眾申請金融消費評議前最常遇到的程序疑問與退件地雷。</p>
       </div>
 
       <div id="faqContainer">
@@ -743,7 +828,6 @@
     let currentCasePage = 1;
     const CASES_PER_PAGE = 15;
 
-    // 法定不受理事由對照表（金保法第24條第2項各款）
     const STATUTORY_R_MAP = {
       'R01': '第24條第2項第1款：申請不合程式',
       'R02': '第24條第2項第2款：非屬金融消費爭議',
@@ -767,7 +851,6 @@
       return mapped.length > 0 ? mapped.join('；') : '程序不受理';
     }
 
-    // 輔助函式：讀取指定路徑的 CSV 並回傳解析後的物件陣列
     function fetchAndParseCSV(url) {
       return new Promise((resolve, reject) => {
         fetch(url)
@@ -787,12 +870,10 @@
       });
     }
 
-    // 從兩份原始 CSV 直接載入並合併資料（相容 analysis_main_2.csv 與 analysis_main.csv）
     async function loadCasesFromRawCSVs() {
       let mainRows = [];
       let llmRows = [];
 
-      // 1. 讀取程序不受理主表（優先嘗試 analysis_main_2.csv，若無則讀 analysis_main.csv）
       try {
         mainRows = await fetchAndParseCSV('./analysis_main_2.csv');
       } catch (e1) {
@@ -803,7 +884,6 @@
         }
       }
 
-      // 2. 讀取實體評議案件表（llm_cases.csv）
       try {
         llmRows = await fetchAndParseCSV('./llm_cases.csv');
       } catch (e3) {
@@ -812,7 +892,6 @@
 
       const combined = [];
 
-      // 轉換程序不受理資料列
       mainRows.forEach(row => {
         const caseNo = (row['original_case_no\n原始案號'] || row['original_case_no'] || '').trim();
         if (!caseNo) return;
@@ -832,7 +911,6 @@
         });
       });
 
-      // 轉換實體評議資料列
       llmRows.forEach(row => {
         const caseNo = (row['案號'] || '').trim();
         if (!caseNo) return;
@@ -863,7 +941,6 @@
 
       allCasesData = combined;
 
-      // 更新篩選按鈕上的即時筆數
       const dismissCount = combined.filter(c => c.case_type === '程序不受理').length;
       const substantiveCount = combined.filter(c => c.case_type === '實體評議').length;
       const chipAll = document.getElementById('chip-all');
@@ -876,7 +953,6 @@
       handleCaseSearch();
     }
 
-    // 1. 頁面切換
     function navigateTo(pageId) {
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
@@ -896,7 +972,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // 2. 相似案件查詢、篩選與分頁
     function setCaseFilter(filterVal, btnEl) {
       activeCaseFilter = filterVal;
       document.querySelectorAll('#caseFilterTags .filter-chip').forEach(b => b.classList.remove('active'));
@@ -967,7 +1042,7 @@
       container.innerHTML = pageItems.map(c => `
         <div class="case-card">
           <div class="case-header">
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <span class="case-no">${c.case_no}</span>
               <span class="case-type-tag">${c.case_type}</span>
               <span class="case-type-tag">${c.category}</span>
@@ -985,13 +1060,11 @@
       document.getElementById('nextCasePageBtn').disabled = (currentCasePage >= totalPages);
     }
 
-    // 3. FAQ 折疊切換
     function toggleFaq(btnEl) {
       const item = btnEl.closest('.faq-item');
       if (item) item.classList.toggle('open');
     }
 
-    // 4. 更新表單步驟畫面
     function renderStepUI() {
       for (let i = 1; i <= 3; i++) {
         const stepEl = document.getElementById(`step-${i}`);
@@ -1138,7 +1211,6 @@
       navigateTo('form');
     }
 
-    // 5. 核心法規判定邏輯引擎
     function collectFormData() {
       return {
         industry: document.querySelector('input[name="industry"]:checked').value,
@@ -1338,7 +1410,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // 6. 一鍵下載申請書 (從同資料夾讀取 template.docx 並填入案件資料)
     function toROCDateString(isoDateStr) {
       if (!isoDateStr) return '    年    月    日';
       const d = new Date(isoDateStr);
